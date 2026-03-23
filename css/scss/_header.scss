@@ -1,0 +1,97 @@
+.header {
+    padding: 20px 0;
+    height: 8vh;
+}
+
+nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+    width: 80%;
+    margin-inline: auto;
+
+    li a {
+        font-size: 24px;
+        color: $white-theme-color;
+        transition: all 0.3s ease;
+        display: block;
+    }
+}
+
+.hamburger {
+    height: 22px;
+    width: 32px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: column;
+
+    .bar {
+        height: 3px;
+        width: 100%;
+        background: #fff;
+        transition: all 0.3s ease-in;
+    }
+
+    &.active {
+        .bar {
+            background-color: red;
+        }
+
+        .bar1 {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        .bar2 {
+            opacity: 0;
+        }
+
+        .bar3 {
+            transform: rotate(-45deg) translate(7px, -8px);
+        }
+    }
+}
+
+.menu {
+    display: none;
+}
+
+.menu li a {
+    transition: transform 0.3s ease;
+    cursor: pointer;
+    font-size: 16px;
+
+    &:hover {
+        transform: scale(1.2);
+    }
+}
+
+.menu.active {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    position: absolute;
+    left: 0;
+    top: 8vh;
+    background: $dark-theme-color;
+    width: 100%;
+    gap: 1rem;
+}
+
+nav li a:hover {
+    transform: scale(1.2);
+}
+
+.logo {
+    text-decoration: none;
+    font-size: 32px;
+    letter-spacing: 4px;
+    font-weight: 600;
+    color: $CTA-color;
+    text-transform: uppercase;
+}
